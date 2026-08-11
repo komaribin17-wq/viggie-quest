@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d"><title>VEGGIE QUEST v3 • MI Nurul Ulum Gumeng</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span>🥦</span><div><b id="schoolName">MI NURUL ULUM GUMENG</b><small>VEGGIE QUEST v3 • English Grade 6</small></div></div>
+  <div class="topright"><span id="player">Guest</span><span class="pill">⭐ <b id="score">0</b></span></div>
+</header>
+<div class="app">
+<aside>
+<button class="nav active" data-page="home">🏠<span>Home</span></button>
+<button class="nav" data-page="play">🎮<span>Game</span></button>
+<button class="nav" data-page="leader">🏆<span>Leaderboard</span></button>
+<button class="nav" data-page="teacher">📊<span>Dashboard</span></button>
+<button class="nav" data-page="report">📄<span>Report</span></button>
+<button class="nav" data-page="validation">🧪<span>Validation</span></button>
+<button class="nav" data-page="instrument">📝<span>Instrument</span></button>
+<button class="nav" data-page="qr">🔳<span>QR App</span></button>
+</aside>
+<main>
+<section id="home" class="page active">
+<div class="hero card">
+<div class="eyebrow">INNOVATION LEARNING GAME</div><h1>VEGGIE <span>QUEST</span></h1>
+<p class="lead">Healthy Vegetable Adventure</p>
+<p>Media pembelajaran interaktif berbasis <b>Pembelajaran Inspiratif dan Diferensiasi (PID)</b> untuk membantu siswa memahami manfaat sayuran, mengambil keputusan sehat, dan membangun vocabulary secara mandiri.</p>
+<div class="schoolbox"><b>MI Nurul Ulum Gumeng</b><br>Kelas VI • Bahasa Inggris • Topic: Healthy Vegetables</div>
+<input id="name" placeholder="Nama siswa" maxlength="35">
+<button class="primary big" onclick="start()">🚀 Mulai Petualangan</button>
+<div class="features"><span>35 Soal</span><span>3 Mission</span><span>Pilihan Ganda</span><span>Benar-Salah</span><span>Menjodohkan</span><span>Pre/Post Test</span><span>Healthy Plate</span><span>DPL</span><span>Leaderboard</span></div>
+</div>
+</section>
+
+<section id="play" class="page"><div class="card" id="game"></div></section>
+<section id="leader" class="page"><div class="card"><div class="sectionhead"><div><div class="eyebrow">CLASS RANKING</div><h2>🏆 Leaderboard Kelas</h2></div><div style="display:flex;gap:10px"><button class="secondary" onclick="renderLeader()">Refresh</button><button class="danger" onclick="resetAllData()">🗑️ Hapus Semua Data</button></div></div><p class="small" id="cloudStatus"></p><p class="small">Gunakan tombol 🗑️ pada tiap baris untuk menghapus data uji coba tertentu, atau "Hapus Semua Data" untuk mengosongkan leaderboard sebelum diterapkan ke siswa.</p><div id="leaderboard"></div></div></section>
+
+<section id="teacher" class="page">
+<div class="card"><div class="sectionhead"><div><div class="eyebrow">TEACHER ANALYTICS</div><h2>📊 Dashboard Guru</h2></div><button class="secondary" onclick="exportCSV()">⬇ Export CSV</button></div>
+<div class="stats"><div><b id="n">0</b><span>Siswa</span></div><div><b id="pre">0%</b><span>Rata-rata Pre</span></div><div><b id="post">0%</b><span>Rata-rata Post</span></div><div><b id="growth">0%</b><span>Rata-rata Growth</span></div></div>
+<div class="chartbox"><h3>Perbandingan Pre-test vs Post-test</h3><canvas id="chart" width="900" height="280"></canvas></div>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>Nama</th><th>Pre</th><th>Post</th><th>Growth</th><th>Game</th><th>DPL</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<div class="card"><h2>📌 Rubrik DPL Siswa Aktif</h2><p>Skor 1–4 berdasarkan observasi guru saat diskusi, pengambilan keputusan, dan Healthy Plate.</p>
+<div class="rubric"><label>Berpikir Kritis <output id="rcv">3</output><input id="rc" type="range" min="1" max="4" value="3" oninput="rcv.textContent=this.value"></label>
+<label>Kolaborasi <output id="rlv">3</output><input id="rl" type="range" min="1" max="4" value="3" oninput="rlv.textContent=this.value"></label>
+<label>Kreatif <output id="rkv">3</output><input id="rk" type="range" min="1" max="4" value="3" oninput="rkv.textContent=this.value"></label>
+<button class="primary" onclick="saveRubric()">Simpan Rubrik ke siswa aktif</button></div></div>
+</section>
+
+<section id="report" class="page"><div class="card"><div class="sectionhead"><h2>📄 Laporan Otomatis</h2><button class="secondary" onclick="window.print()">🖨 Cetak</button></div><div id="reportBox"></div></div></section>
+
+<section id="validation" class="page"><div class="card"><div class="eyebrow">RESEARCH MODULE</div><h2>🧪 Validasi Ahli / Media</h2>
+<p>Form siap pakai untuk dokumentasi validasi prototype. Skala: 1 = sangat kurang, 4 = sangat baik.</p>
+<div id="validationForm"></div><button class="primary" onclick="saveValidation()">Simpan hasil validasi</button><div id="validationResult"></div></div></section>
+
+<section id="instrument" class="page"><div class="card"><div class="eyebrow">RESEARCH INSTRUMENT</div><h2>📝 Instrumen Penelitian</h2>
+<p>Instrumen ini memisahkan pengukuran hasil belajar dari observasi DPL dan persepsi pengguna.</p>
+<div id="instrumentBox"></div><button class="primary" onclick="saveInstrument()">Simpan instrumen</button><div id="instrumentResult"></div></div></section>
+
+<section id="qr" class="page"><div class="card qrpage"><div class="eyebrow">APP ACCESS</div><h2>🔳 QR Code VEGGIE QUEST</h2><p>QR membutuhkan URL aplikasi yang dapat diakses siswa. Masukkan URL hosting aplikasi (misalnya GitHub Pages) lalu buat QR.</p><input id="appUrl" placeholder="https://..."><button class="primary" onclick="makeQR()">Buat QR Code</button><div id="qrcode"></div><p class="small">Prototype ini tidak mengunggah file ke internet secara otomatis. QR hanya dibuat dari URL yang Anda masukkan.</p><p class="small">Agar leaderboard tergabung dari semua HP siswa, isi konfigurasi di file <b>firebase-config.js</b> sebelum meng-upload ke hosting. Tanpa konfigurasi itu, leaderboard hanya tersimpan per-HP.</p></div></section>
+</main></div>
+<footer>VEGGIE QUEST v3 • MI Nurul Ulum Gumeng • Prototype lomba inovasi</footer>
+<script src="app.js"></script>
+</body></html>
