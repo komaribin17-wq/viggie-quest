@@ -10,13 +10,15 @@
 <script src="firebase-config.js"></script>
 </head>
 <body>
+<audio id="bgm" src="asset/Garden Snack Parade.mp3" loop preload="auto"></audio>
 <header class="top">
   <div class="brand"><span>🥦</span><div><b id="schoolName">MI NURUL ULUM GUMENG</b><small>VEGGIE QUEST v3 • English Grade 6</small></div></div>
-  <div class="topright"><span id="player">Guest</span><span class="pill">⭐ <b id="score">0</b></span></div>
+  <div class="topright"><button id="bgmToggle" class="pill" onclick="toggleBgm()" title="Musik latar (klik untuk mute/unmute)">🔊</button><span id="player">Guest</span><span class="pill">⭐ <b id="score">0</b></span></div>
 </header>
 <div class="app">
 <aside>
 <button class="nav active" data-page="home">🏠<span>Home</span></button>
+<button class="nav" data-page="materi">📖<span>Materi</span></button>
 <button class="nav" data-page="play">🎮<span>Game</span></button>
 <button class="nav" data-page="leader">🏆<span>Leaderboard</span></button>
 <button class="nav" data-page="teacher">📊<span>Dashboard</span></button>
@@ -38,6 +40,8 @@
 </div>
 </section>
 
+<section id="materi" class="page"><div class="card"><div class="eyebrow">LEARNING MATERIAL</div><h2>📖 Materi: Healthy Vegetables</h2><p>Pelajari dahulu kosakata (vocabulary) sayuran berikut sebelum memulai petualangan. Tekan tombol 🔊 pada tiap kartu untuk mendengarkan pengucapannya.</p><div id="materiBox"></div></div></section>
+
 <section id="play" class="page"><div class="card" id="game"></div></section>
 <section id="leader" class="page"><div class="card"><div class="sectionhead"><div><div class="eyebrow">CLASS RANKING</div><h2>🏆 Leaderboard Kelas</h2></div><div style="display:flex;gap:10px"><button class="secondary" onclick="renderLeader()">Refresh</button><button class="danger" onclick="resetAllData()">🗑️ Hapus Semua Data</button></div></div><p class="small" id="cloudStatus"></p><p class="small">Gunakan tombol 🗑️ pada tiap baris untuk menghapus data uji coba tertentu, atau "Hapus Semua Data" untuk mengosongkan leaderboard sebelum diterapkan ke siswa.</p><div id="leaderboard"></div></div></section>
 
@@ -47,11 +51,12 @@
 <div class="chartbox"><h3>Perbandingan Pre-test vs Post-test</h3><canvas id="chart" width="900" height="280"></canvas></div>
 <div class="tablewrap"><table><thead><tr><th>#</th><th>Nama</th><th>Pre</th><th>Post</th><th>Growth</th><th>Game</th><th>DPL</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div>
-<div class="card"><h2>📌 Rubrik DPL Siswa Aktif</h2><p>Skor 1–4 berdasarkan observasi guru saat diskusi, pengambilan keputusan, dan Healthy Plate.</p>
-<div class="rubric"><label>Berpikir Kritis <output id="rcv">3</output><input id="rc" type="range" min="1" max="4" value="3" oninput="rcv.textContent=this.value"></label>
-<label>Kolaborasi <output id="rlv">3</output><input id="rl" type="range" min="1" max="4" value="3" oninput="rlv.textContent=this.value"></label>
-<label>Kreatif <output id="rkv">3</output><input id="rk" type="range" min="1" max="4" value="3" oninput="rkv.textContent=this.value"></label>
-<button class="primary" onclick="saveRubric()">Simpan Rubrik ke siswa aktif</button></div></div>
+<div class="card"><h2>📌 Rubrik DPL Siswa</h2><p>Pilih siswa, lalu beri skor 1–4 berdasarkan observasi guru saat diskusi, pengambilan keputusan, dan Healthy Plate.</p>
+<div class="rubric"><label>Pilih Siswa<select id="rubricStudent" onchange="loadRubricForSelected()" style="width:100%;padding:10px;border-radius:10px;border:2px solid #d8e4d7;margin-top:6px;font-weight:700"></select></label>
+<label>Berpikir Kritis <output id="rcv">1</output><input id="rc" type="range" min="1" max="4" value="1" oninput="rcv.textContent=this.value"></label>
+<label>Kolaborasi <output id="rlv">1</output><input id="rl" type="range" min="1" max="4" value="1" oninput="rlv.textContent=this.value"></label>
+<label>Kreatif <output id="rkv">1</output><input id="rk" type="range" min="1" max="4" value="1" oninput="rkv.textContent=this.value"></label>
+<button class="primary" onclick="saveRubric()">Simpan Rubrik untuk Siswa Terpilih</button></div></div>
 </section>
 
 <section id="report" class="page"><div class="card"><div class="sectionhead"><h2>📄 Laporan Otomatis</h2><button class="secondary" onclick="window.print()">🖨 Cetak</button></div><div id="reportBox"></div></div></section>
